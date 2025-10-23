@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Sistem Wisuda</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-image: url('gdp.jpg');
+      background-size: cover;
+      background-position: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .login-container {
+      max-width: 400px;
+      margin: 100px auto;
+      background: rgba(53, 94, 94, 0.9);
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h2 {
+      color: #172336;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #227a8a;
+      font-size: 16px;
+    }
+
+    .btn-login {
+      background-color: #158e9e;
+      color: #0b151b;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      margin-top: 10px;
+      transition: background 0.3s ease;
+    }
+
+    .btn-login:hover {
+      background-color: #596274;
+    }
+
+    p {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #221111;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login Akun</h2>
+    <form onsubmit="return login(event)">
+      <input type="text" id="username" placeholder="Masukkan Username" required>
+      <input type="password" id="password" placeholder="Masukkan Password" required>
+      <button type="submit" class="btn-login">Masuk</button>
+    </form>
+    <p>Gunakan akun yang telah terdaftar untuk melanjutkan.</p>
+  </div>
+
+  <script>
+    // Login sederhana (tanpa database)
+    function login(event) {
+      event.preventDefault();
+
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      // contoh akun: saa048338@gmail,com / nisa123
+      if (user === "saa048338@gmail.com" && pass === "nisa123") {
+        // Simpan status login di sessionStorage
+        sessionStorage.setItem("loggedIn", "true");
+
+        // Arahkan ke halaman utama
+        window.location.href = "index.html";
+      } else {
+        alert("Username atau password salah!");
+      }
+    }
+
+    // Jika sudah login, langsung arahkan ke index.html
+    if (sessionStorage.getItem("loggedIn") === "true") {
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

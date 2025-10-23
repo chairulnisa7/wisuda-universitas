@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pemesanan Bangku Wisuda</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background-color: #153b52;
+      color: white;
+    }
+
+    h1 {
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .seat-map {
+      display: inline-block;
+      margin: 20px auto;
+    }
+
+    .row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .seat {
+      width: 40px;
+      height: 40px;
+      background-color: #03090c;
+      margin: 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .seat:hover {
+      transform: scale(1.1);
+    }
+
+    .seat.selected {
+      background-color: #4CAF50;
+    }
+
+    .seat.booked {
+      background-color: #e74c3c;
+      cursor: not-allowed;
+    }
+
+    form {
+      margin-top: 20px;
+    }
+
+    input[type="text"] {
+      padding: 8px;
+      margin: 10px 0;
+      width: 200px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #2f3b44;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0b7dda;
+    }
+
+    #downloadSection {
+      display: none;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Pilih Bangku Wisuda</h1>
+
+  <div class="seat-map">
+    <div class="row">
+      <div class="seat" data-seat="A1"></div>
+      <div class="seat" data-seat="A2"></div>
+      <div class="seat" data-seat="A3"></div>
+      <div class="seat" data-seat="A4"></div>
+    </div>
+    <div class="row">
+      <div class="seat" data-seat="B1"></div>
+      <div class="seat" data-seat="B2"></div>
+      <div class="seat" data-seat="B3"></div>
+      <div class="seat" data-seat="B4"></div>
+    </div>
+  </div>
+
+  <form id="bookingForm">
+    <label>Nama: <input type="text" id="nama" required /></label><br/>
+    <label>NIM: <input type="text" id="nim" required /></label><br/>
+    <input type="hidden" id="kursiTerpilih" name="kursi" required/>
+    <button type="submit">Pesan</button>
+  </form>
+
+  <div id="downloadSection">
+    <button id="downloadBtn">Download Surat Pemesanan (PDF)</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    let selectedSeat = null;
+    let lastBooking = null;
+
+    document.querySelectorAll('.seat').forEach(seat => {
+      seat.addEventListener('click', () => {
+        if (seat.classList.contains('booked')) return;
+
+        if (selectedSeat) selectedSeat.classList.remove('selected');
+        seat.classList.add('selected');
+        selectedSeat = seat;
+
+        document.getElementById('kursiTerpilih').value = seat.dataset.seat;
+      });
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const nama = document.getElementById('nama').value.trim();
+      const nim = document.getElementById('nim').value.trim();
+      const kursi = document.getElementById('kursiTerpilih').value;
+
+      if (!nama || !nim || !kursi) {
+        alert('Silakan lengkapi Nama, NIM, dan pilih kursi.');
+        return;
+      }
+
+      selectedSeat.classList.remove('selected');
+      selectedSeat.classList.add('booked');
+      selectedSeat = null;
+
+      lastBooking = { nama, nim, kursi };
+
+      document.getElementById('bookingForm').reset();
+      document.getElementById('kursiTerpilih').value = '';
+      document.getElementById('downloadSection').style.display = 'block';
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      if (!lastBooking) {
+        alert('Belum ada pemesanan kursi!');
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      // HEADER
+      doc.setFillColor(0, 70, 130);
+      doc.rect(0, 0, 210, 25, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(14);
+      doc.setFont("helvetica", "bold");
+      doc.text("UNIVERSITAS UBUDIYAH INDONESIA", 105, 16, { align: "center" });
+
+      // BODY
+      doc.setTextColor(0, 0, 0);
+      doc.setFontSize(16);
+      doc.text("SURAT PEMESANAN KURSI WISUDA", 105, 45, { align: "center" });
+
+      doc.setFontSize(12);
+      doc.setFont("helvetica", "normal");
+      doc.text("Yang bertanda tangan di bawah ini:", 20, 65);
+      doc.text(`Nama : ${lastBooking.nama}`, 30, 75);
+      doc.text(`NIM   : ${lastBooking.nim}`, 30, 85);
+      doc.text(`Nomor Kursi : ${lastBooking.kursi}`, 30, 95);
+
+      doc.text(
+        "Telah resmi melakukan pemesanan kursi wisuda. Surat ini digunakan sebagai bukti saat pelaksanaan acara.",
+        20, 115, { maxWidth: 170 }
+      );
+
+      // FOOTER
+      doc.setFontSize(10);
+      doc.setTextColor(100);
+      doc.text("Dokumen ini dibuat otomatis oleh Sistem Pemesanan Kursi Wisuda.", 105, 200, { align: "center" });
+
+      // SIMPAN
+      doc.save(`Surat_Pemesanan_${lastBooking.nim}.pdf`);
+    });
+  </script>
+</body>
+</html>

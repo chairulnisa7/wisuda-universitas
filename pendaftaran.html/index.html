@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Pendaftaran Wisuda</title>
+
+  <!-- Cek login -->
+  <script>
+    if (!sessionStorage.getItem("loggedIn")) {
+      window.location.href = "../login.html"; // arahkan ke halaman login jika belum login
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: url("../gdp.jpg") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      width: 400px;
+      text-align: left;
+      transition: all 0.5s ease;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      color: #004aad;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .form-container h2::before {
+      content: "📋";
+      font-size: 22px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-top: 15px;
+      color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 25px;
+      background-color: #004aad;
+      color: #fff;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #003080;
+    }
+
+    /* Halaman sukses */
+    .success-container {
+      display: none;
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      width: 400px;
+      text-align: center;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    .success-container .icon {
+      font-size: 50px;
+      color: #2ecc71;
+    }
+
+    .success-container h3 {
+      color: #004aad;
+      margin-top: 15px;
+      margin-bottom: 5px;
+    }
+
+    .success-container p {
+      color: #333;
+      font-size: 14px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 480px) {
+      .form-container, .success-container {
+        width: 90%;
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Formulir -->
+  <div class="form-container" id="formContainer">
+    <h2>Formulir Pendaftaran Wisuda</h2>
+    <form id="formPendaftaran">
+      <label for="nama">Nama Lengkap</label>
+      <input type="text" id="nama" name="nama" required>
+
+      <label for="nim">NIM</label>
+      <input type="text" id="nim" name="nim" required>
+
+      <label for="prodi">Program Studi</label>
+      <input type="text" id="prodi" name="prodi" required>
+
+      <label for="email">Email Aktif</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="konfirmasi">Konfirmasi Kehadiran</label>
+      <select id="konfirmasi" name="konfirmasi" required>
+        <option value="">-- Pilih --</option>
+        <option value="hadir">Hadir</option>
+        <option value="tidak">Tidak Hadir</option>
+      </select>
+
+      <button type="submit">Kirim Pendaftaran</button>
+    </form>
+  </div>
+
+  <!-- Pesan Sukses -->
+  <div class="success-container" id="successContainer">
+    <div class="icon">✅</div>
+    <h3>Pendaftaran Anda</h3>
+    <p style="color: green; font-weight: 600;">Sudah Terverifikasi</p>
+    <p>Selamat! Anda telah resmi terdaftar sebagai<br>
+      <strong>Peserta Wisuda Tahun 2025.</strong></p>
+  </div>
+
+  <script>
+    // Ketika form disubmit
+    document.getElementById("formPendaftaran").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // Sembunyikan form dan tampilkan pesan sukses
+      document.getElementById("formContainer").style.display = "none";
+      document.getElementById("successContainer").style.display = "block";
+
+      // Scroll ke atas agar pesan terlihat penuh
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

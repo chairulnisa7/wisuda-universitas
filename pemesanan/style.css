@@ -1,0 +1,70 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f8ff;
+  text-align: center;
+  padding: 30px;
+}
+
+.seat-map {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  margin: 5px 0;
+}
+
+.seat {
+  width: 50px;
+  height: 50px;
+  margin: 5px;
+  background-color: #555;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.seat.selected {
+  background-color: #2ecc71;
+}
+
+.seat.booked {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+form {
+  margin-top: 20px;
+}
+
+input {
+  padding: 8px;
+  margin: 5px;
+  width: 200px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+#ticket {
+  display: none;
+  background-color: #fff8dc;
+  border: 2px dashed #333;
+  padding: 20px;
+  margin-top: 30px;
+  width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
